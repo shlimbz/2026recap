@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>도쿄여행방 2026 리캡</title>
+<meta name="claude:search" content="한 오픈채팅방의 2026년 대화를 숫자로 돌아보는 연말 리캡 슬라이드. 한 장씩 넘기며 대화량 흐름, 수다 랭킹, 유행어 사전, 어워즈, 멤버 카드, 채팅 봇과 게임 기록, 화제어 통계, 퀴즈를 본다. 페이지마다 노랑·코발트·코럴·초록·주황 등 색이 다른 랩드(Wrapped) 스타일 스토리형 페이지.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--paper:light-dark(#ffffff,#16151b);--paperink:light-dark(#1c1a22,#f3f1f7);--papermute:light-dark(#5d5a68,#aaa6b8);--papertrack:light-dark(#ebeaf2,#2b2a33);--cob:#2b50e0;--cor:#ff5a3c;--yel:#fee500;--char:#1e1b24;--jun:#1d6b48;--sky:#cfe3f7;--mgo:#ffa21f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:var(--paper);color:var(--paperink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,.big{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;line-height:1.08;margin:0}
+h2{font-size:clamp(26px,4.4vw,44px);margin-bottom:8px}
+h3{font-size:16px;margin:0 0 8px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.cal,.hours,.mh,.mc{touch-action:pan-y}
+.hours div.sel,.mh i.sel{outline:2px solid var(--fg);outline-offset:1px}
+.rd{font-size:14px;margin-top:6px;min-height:22px;color:var(--mute)}.rd b{color:var(--fg)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+/* each slide sets its own field: --bg --fg --mute --track --fill --hot */
+.s{--bg:var(--paper);--fg:var(--paperink);--mute:var(--papermute);--track:var(--papertrack);--fill:var(--cob);--hot:var(--cor);background:var(--bg);color:var(--fg)}
+.c-yel{--bg:var(--yel);--fg:#1f1410;--mute:#5a4614;--track:rgba(31,20,16,.12);--fill:#1f1410;--hot:var(--cor)}
+.c-cob{--bg:var(--cob);--fg:#fff;--mute:#d2dbff;--track:rgba(255,255,255,.18);--fill:#fff;--hot:var(--yel)}
+.c-char{--bg:var(--char);--fg:#f6f4fa;--mute:#b4afc2;--track:rgba(255,255,255,.12);--fill:#f6f4fa;--hot:var(--yel)}
+.c-cor{--bg:var(--cor);--fg:#1f1410;--mute:#4a1a10;--track:rgba(31,20,16,.15);--fill:#1f1410;--hot:#fff}
+.c-jun{--bg:var(--jun);--fg:#fff;--mute:#c6e6d4;--track:rgba(255,255,255,.18);--fill:#fff;--hot:var(--yel)}
+.c-sky{--bg:var(--sky);--fg:#13233a;--mute:#3e526b;--track:rgba(19,35,58,.12);--fill:var(--cob);--hot:var(--cor)}
+.c-mgo{--bg:var(--mgo);--fg:#1f1410;--mute:#5a3014;--track:rgba(31,20,16,.14);--fill:#fff;--hot:#1f1410}
+.deck{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-x:contain}
+.deck::-webkit-scrollbar{display:none}
+.s{flex:0 0 100%;height:100%;overflow-y:auto;scroll-snap-align:start;scroll-snap-stop:always;display:flex;padding:clamp(20px,4vh,48px) max(5vw,16px,env(safe-area-inset-right,0px)) calc(84px + env(safe-area-inset-bottom,0px)) max(5vw,16px,env(safe-area-inset-left,0px))}
+.in{margin:auto;width:100%;max-width:1160px}
+.lede{color:var(--mute);max-width:62ch;margin:0 0 clamp(14px,3vh,26px)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,4vw,56px);align-items:start}
+.list{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:64px minmax(0,1fr) 64px;align-items:center;gap:10px;font-size:15px}
+.row .l{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{height:clamp(16px,2.6vh,24px);background:var(--track);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--fill);border-radius:6px}
+.bar i.hot{background:var(--hot)}
+.v{text-align:right;font-variant-numeric:tabular-nums}
+.hl{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px}
+.pill{border:0;border-radius:999px;min-height:46px;padding:0 22px;font-weight:700;background:var(--fg);color:var(--bg)}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:12px;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:light-dark(rgba(255,255,255,.94),rgba(22,21,27,.94));color:var(--paperink);border-top:1px solid var(--papertrack);z-index:5}
+nav button{width:48px;height:48px;border-radius:50%;border:0;background:var(--paperink);color:var(--paper);font-size:22px;font-weight:900;flex:none}
+nav button:disabled{opacity:.25;cursor:default}
+nav .pg{flex:1;display:flex;flex-direction:column;gap:0;font-size:14px}
+.prog{display:flex;gap:4px}
+.prog button{flex:1;height:22px;border:0;background:none;padding:8px 0;display:flex;border-radius:0}
+.prog button i{flex:1;height:6px;border-radius:3px;background:var(--papertrack)}
+.prog button.on i{background:var(--cor)}
+</style>
+
+<main class="deck" id="deck">
+
+<style>
+.cover{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,4vw,56px);align-items:center}
+.cover h1{font-size:clamp(36px,6vw,66px)}
+.cover .sub{font-size:clamp(16px,2vw,18px);margin:12px 0 clamp(16px,3vh,26px);font-weight:500}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2.5vh,22px) 24px;margin-bottom:clamp(16px,3vh,26px)}
+.figs b{display:block;font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:clamp(30px,4.6vw,50px);line-height:1}
+.figs span{font-size:14px;color:var(--mute)}
+.hint{display:inline-block;background:#1f1410;color:var(--yel);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:700}
+.phone{background:var(--sky);border:10px solid #1f1410;border-radius:34px;padding:16px 14px 20px;display:flex;flex-direction:column;gap:8px;box-shadow:0 16px 0 -6px rgba(31,20,16,.25);overflow:hidden}
+.phone .top{font-weight:700;font-size:15px;color:#13233a;text-align:center;margin-bottom:4px}
+.msg{display:flex;flex-direction:column;align-items:flex-start;max-width:85%;opacity:0;transform:translateY(10px);animation:pop .4s ease forwards}
+.msg small{font-size:13px;color:#3e526b;margin:0 0 2px 4px}
+.msg p{margin:0;background:#fff;color:#1c1a22;padding:7px 13px;border-radius:4px 16px 16px 16px;font-size:16px}
+.msg.me{align-self:flex-end;align-items:flex-end}
+.msg.me p{background:var(--yel);border-radius:16px 4px 16px 16px}
+@keyframes pop{to{opacity:1;transform:none}}
+@media(max-width:760px){.cover{grid-template-columns:minmax(0,1fr)}.phone{border-width:7px;border-radius:24px;padding:10px 12px 14px}.phone .top{display:none}.msg:nth-of-type(n+5){display:none}}
+@media(max-height:880px) and (min-width:761px){.msg:nth-of-type(n+8){display:none}}
+</style>
+<section class="s c-yel" aria-label="표지">
+ <div class="in cover">
+  <div>
+   <h1>ㄷㄷ만 5,785번 친 방의 2026년</h1>
+   <p class="sub">도쿄여행방 리캡 · 8월 19일 개설부터 12월 18일까지 122일, 하루 평균 818개</p>
+   <div class="figs">
+    <div><b>99,803</b><span>14명이 보낸 메시지 (봇 제외)</span></div>
+    <div><b>26,804</b><span>쳐진 ㅋ</span></div>
+    <div><b>6,933</b><span>이모티콘</span></div>
+    <div><b>2,624</b><span>사진</span></div>
+   </div>
+   <span class="hint">옆으로 밀거나 화면 오른쪽을 탭해서 넘기기</span>
+  </div>
+  <div class="phone" id="phone" aria-label="채팅방 말풍선 그림"><div class="top">도쿄여행방 (14)</div></div>
+ </div>
+</section>
+
+<style>
+.hours{display:flex;align-items:flex-end;gap:3px;height:clamp(80px,16vh,150px);border-bottom:2px solid var(--fg)}
+.hours div{flex:1;background:var(--fill);border-radius:3px 3px 0 0}
+.hours div.hot{background:var(--hot)}
+.cal{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px;margin-bottom:8px;max-width:520px}
+.cal button{aspect-ratio:1;border:0;border-radius:3px;padding:0;background:var(--track)}
+.cal button[aria-pressed=true]{outline:3px solid var(--fg);outline-offset:1px}
+.calnote{min-height:26px;font-size:15px}
+@media(max-width:760px){.hours{height:64px}.cal{gap:2px}.rd{margin-top:2px}#time-l h3{margin-top:12px}}
+.legend{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);margin-bottom:10px}
+.legend i{width:14px;height:14px;border-radius:3px;display:inline-block}
+</style>
+<section class="s" aria-label="대화 흐름">
+ <div class="in">
+  <h2>10월이 제일 뜨거웠고, 오후 3시면 다들 일 안 했다</h2>
+  <p class="lede">메시지의 54%가 평일 근무시간에 올라왔어요. 개설 첫날 8월 19일 하루에만 6,323개.</p>
+  <div class="two">
+   <div>
+    <h3>월별</h3><div class="list" id="months"></div>
+    <h3 style="margin-top:clamp(14px,3vh,26px)">시간대별 · 피크 오후 3시 8,714개</h3>
+    <div class="hours" id="hours"></div><div class="hl"><span>0시</span><span>6시</span><span>12시</span><span>18시</span><span>23시</span></div><div class="rd" id="hrd">막대를 누르거나 손가락으로 훑어 보세요</div>
+   </div>
+   <div>
+    <h3>하루하루 달력 <span style="font-weight:400;color:var(--mute)">· 누르거나 훑어 보세요</span></h3>
+    <div class="legend">적음<i style="background:color-mix(in srgb,var(--cob) 18%,var(--paper))"></i><i style="background:color-mix(in srgb,var(--cob) 55%,var(--paper))"></i><i style="background:var(--cob)"></i><i style="background:var(--cor)"></i>많음</div>
+    <div class="cal" id="cal"></div><div class="calnote" id="calnote"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.rk{display:grid;gap:clamp(4px,1vh,8px)}
+.rk .row{grid-template-columns:24px 130px minmax(0,1fr) 64px}
+@media(max-width:520px){.rk .row{grid-template-columns:20px 92px minmax(0,1fr) 52px;font-size:14px;gap:8px}}
+</style>
+<section class="s c-cob" aria-label="수다 랭킹">
+ <div class="in">
+  <h2>메시지 100개 중 15개는 공뭐가 썼다</h2>
+  <p class="lede">공뭐와 혁명군흑화파링 두 사람이 방 전체의 28%.</p>
+  <div class="rk" id="rk"></div>
+ </div>
+</section>
+
+<style>
+.dx{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(16px,3vw,40px);align-items:center}
+#cloud{position:relative;width:min(100%,calc(100dvh - 190px));aspect-ratio:1;margin-inline:auto;background:rgba(255,255,255,.04);border-radius:18px;overflow:hidden;touch-action:pan-y}
+#cloud span{position:absolute;font-family:"Black Han Sans","Noto Sans KR",sans-serif;line-height:1;white-space:nowrap;transform:translate(-50%,-50%);cursor:pointer;user-select:none;transition:opacity .2s}
+#cloud span.r{transform:translate(-50%,-50%) rotate(-90deg)}
+#cloud.pick span{opacity:.3}#cloud.pick span.on{opacity:1}
+.cr{font-size:15px;color:var(--mute);min-height:48px}
+.cr b{display:block;font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:clamp(26px,3.4vw,38px);color:var(--yel);line-height:1.15}
+@media(max-width:760px){.dx{grid-template-columns:minmax(0,1fr);gap:10px}#cloud{width:min(100%,calc(100dvh - 330px))}.cr{min-height:0}}
+</style>
+<section class="s c-char" aria-label="우리방 사전">
+ <div class="in dx">
+  <div>
+   <h2>우리방 사전: ㄷㄷ이 '근데'보다 5배</h2>
+   <p class="lede">많이 나온 말일수록 크게. 단어를 누르면 횟수가 나와요.</p>
+   <div class="cr" id="cr"><b>ㄷㄷ</b>5,522번 · 올해 가장 많이 친 말</div>
+  </div>
+  <div id="cloud" role="img" aria-label="많이 쓴 단어 워드클라우드"></div>
+ </div>
+</section>
+
+<style>
+.cer{max-width:1060px;margin-inline:auto}
+#awh{text-align:center;margin-bottom:4px}
+#resw{max-width:980px;margin-inline:auto}
+.rnd{text-align:center;font-weight:900;font-size:clamp(16px,2vw,20px);margin:0 0 clamp(10px,2.5vh,22px);animation:fade .35s both}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,20px);width:100%;border:0;background:none;padding:0;font:inherit;color:inherit;text-align:left}
+.aw{position:relative;background:#fff;color:#1f1410;border-radius:20px;padding:clamp(16px,2.4vw,26px);display:flex;flex-direction:column;gap:6px;min-height:clamp(170px,32vh,270px);box-shadow:0 6px 0 rgba(31,20,16,.25);animation:fade .35s both}
+.aw .t{font-family:"Black Han Sans",sans-serif;font-size:clamp(20px,2.4vw,28px);line-height:1.1}
+.aw .w{align-self:flex-start;font-family:"Black Han Sans",sans-serif;font-size:clamp(26px,3vw,44px);overflow-wrap:normal;line-height:1.1;color:#1f1410;margin-top:auto;padding:0 4px;background:linear-gradient(transparent 55%,#fee500 55%) no-repeat 0 0/0% 100%;animation:win .6s cubic-bezier(.2,1.6,.4,1) both,hl .45s ease-out forwards}
+@keyframes hl{to{background-size:100% 100%}}
+.aw.won{animation:won .6s ease both;box-shadow:0 0 0 4px #fee500,0 8px 0 rgba(31,20,16,.25)}
+@keyframes won{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
+.trio.drum .aw{animation:shake .14s infinite alternate}
+.trio.drum .aw:nth-child(2){animation-delay:.05s}.trio.drum .aw:nth-child(3){animation-delay:.09s}
+@keyframes shake{from{transform:translateX(-2px) rotate(-.6deg)}to{transform:translateX(2px) rotate(.6deg)}}
+.c-cor{position:relative;overflow-x:hidden}
+.c-cor .in{position:relative;z-index:1}
+.fxw{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+.fxw.bw{z-index:0}
+#cfx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:2}
+#flash.go{animation:flash .45s ease-out}
+@keyframes flash{0%{opacity:.7}100%{opacity:0}}
+.beam{position:absolute;top:-10%;width:46vw;height:130%;pointer-events:none;opacity:0;transition:opacity .6s;background:linear-gradient(to bottom,rgba(255,255,255,.38),rgba(255,255,255,0) 85%);clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);transform-origin:50% 0;z-index:0}
+.beam.b1{left:-8%;animation:sw 2.6s ease-in-out infinite alternate}.beam.b2{right:-8%;animation:sw 2.6s ease-in-out infinite alternate-reverse}
+@keyframes sw{from{transform:rotate(-24deg)}to{transform:rotate(18deg)}}
+.c-cor.live .beam{opacity:1}
+.aw .d{font-size:15px;line-height:1.4;color:#4a3a33;animation:fade .45s both}
+.aw .drum{margin-top:auto;font-size:clamp(20px,2.6vw,28px);font-weight:900;color:#8a6458}
+.aw .drum i{display:inline-block;font-style:normal;animation:bob .5s infinite alternate}
+.aw .drum i:nth-child(2){animation-delay:.12s}.aw .drum i:nth-child(3){animation-delay:.24s}.aw .drum i:nth-child(4){animation-delay:.36s}
+@keyframes win{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes bob{to{transform:translateY(-6px)}}
+.cf{position:absolute;left:50%;top:65%;width:9px;height:12px;border-radius:2px;background:var(--c);pointer-events:none;animation:burst .9s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(var(--a));opacity:0}}
+.awb{display:flex;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}
+.tick{display:flex;gap:4px;flex:1;min-width:120px}
+.tick i{flex:1;height:6px;border-radius:3px;background:rgba(31,20,16,.18)}
+.tick i.on{background:#1f1410}
+@media(max-width:760px){.trio{grid-template-columns:minmax(0,1fr);gap:8px}.aw{min-height:0;padding:12px 16px;gap:2px}.aw .w,.aw .drum{margin-top:4px}.aw .d{font-size:13px}}
+.awb button{min-height:44px;border-radius:999px;border:2px solid #1f1410;background:transparent;color:#1f1410;padding:0 18px;font-weight:700}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.res div{background:#fff;border-radius:14px;padding:10px 14px;color:#1f1410;animation:fade .4s both}
+.res span{display:block;font-size:13px;color:#8a6458;font-weight:700}
+.res b{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:clamp(18px,2vw,22px);color:#1f1410;background:linear-gradient(transparent 55%,#fee500 55%);padding:0 3px}
+@media(max-width:760px){.res{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.res div{padding:7px 11px}}
+</style>
+<section class="s c-cor" aria-label="어워즈" id="awsec"><div class="fxw bw"><div class="beam b1"></div><div class="beam b2"></div></div><div class="fxw"><canvas id="cfx"></canvas><div id="flash"></div></div>
+ <div class="in">
+  <h2 id="awh">2026 도쿄여행방 어워즈</h2>
+  <div class="cer" id="cer">
+   <p class="rnd" id="rnd" aria-live="polite"></p>
+   <button class="trio" id="trio" type="button" aria-label="다음으로"></button>
+   <div class="awb"><div class="tick" id="tick"></div><button id="aws" type="button">결과만 보기</button></div>
+  </div>
+  <div id="resw" hidden><div class="res" id="res"></div><div class="awb"><button id="awa" type="button">시상식 다시 보기</button></div></div>
+ </div>
+</section>
+
+<style>
+.mhd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}.mhd h2{margin:0}
+.mnav{display:flex;gap:8px;flex:none}.mnav button{width:44px;height:44px;border-radius:50%;border:2px solid var(--fg);background:transparent;font-size:24px;line-height:1;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+@media(max-width:760px){.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;touch-action:pan-x}.chips::-webkit-scrollbar{display:none}.chips button{flex:none}}
+.chips button{border:2px solid var(--fg);background:transparent;border-radius:999px;min-height:40px;padding:0 12px;font-weight:500;font-size:15px}
+.chips button[aria-pressed=true]{background:var(--cob);border-color:var(--cob);color:#fff}
+.mc{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(16px,3vw,40px);background:light-dark(#eef2ff,#20222f);border-radius:20px;padding:clamp(16px,3vw,30px)}
+.mc .nm{font-size:clamp(30px,4.5vw,44px);color:var(--cob)}
+:root[data-theme=dark] .mc .nm{color:#9fb3ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .mc .nm{color:#9fb3ff}}
+.mc .rl{color:var(--mute);margin:4px 0 12px;font-size:15px}
+.mc .ph{display:inline-block;background:var(--yel);color:#1c1a22;padding:8px 15px;border-radius:4px 18px 18px 18px;font-size:19px;font-weight:700;margin-bottom:4px}
+.st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 10px;align-content:start}
+.st b{display:block;font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:clamp(22px,2.6vw,28px);line-height:1.1}
+.st span{font-size:13px;color:var(--mute)}
+.mh{display:flex;align-items:flex-end;gap:2px;height:64px;margin-top:12px;border-bottom:2px solid var(--fg)}
+.mh i{flex:1;background:var(--cob);border-radius:3px 3px 0 0}
+.mh i.hot{background:var(--cor)}
+@media(max-width:760px){.mc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="s" aria-label="멤버 카드">
+ <div class="in">
+  <div class="mhd"><h2>멤버별 2026 카드</h2><div class="mnav"><button id="mp" type="button" aria-label="이전 멤버">‹</button><button id="mn" type="button" aria-label="다음 멤버">›</button></div></div>
+  <div class="chips" id="chips"></div>
+  <div class="mc" id="mc"></div>
+ </div>
+</section>
+
+<style>
+.mk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,4vw,48px)}
+#cmds .row{grid-template-columns:72px minmax(0,1fr) 48px}
+.pods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:start}
+.pod{background:rgba(0,0,0,.2);border-radius:14px;padding:12px 14px}
+.pod h3{margin-bottom:4px;font-size:14px;color:var(--yel)}
+.pod ol{margin:0;padding-left:18px;font-size:14px}
+@media(max-width:760px){.pod{padding:9px 12px}.pod ol{font-size:13px}#monkey-l{margin-bottom:0}}
+.target{margin-top:16px;font-size:15px;color:var(--mute)}
+.target b{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:clamp(26px,3.6vw,36px);display:block;line-height:1.1;color:var(--yel)}
+@media(max-width:760px){.mk{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="s c-jun" aria-label="몽키햄 리그">
+ <div class="in">
+  <h2>몽키햄 리그: 약탈 855번, 홀짝 785번</h2>
+  <p class="lede">게임 봇 몽키햄은 혼자 6,463개를 말해서, 사람이었다면 대화량 8위. 다들 4,686번 불렀고 올인만 527번.</p>
+  <div class="mk">
+   <div><div class="list" id="cmds"></div><div class="target"><b>꾸라기 171번</b>약탈을 가장 많이 당한 공공의 표적. 2위 햇님 123번, 3위 도쿄맨 118번. 방어 성공도 꾸라기가 93번으로 1등.</div></div>
+   <div class="pods">
+    <div class="pod"><h3>RP 부자</h3><ol><li><b>도쿄맨</b> 1,663억</li><li><b>이뭉</b> 101억</li><li><b>꾸라기</b> 97억</li></ol></div>
+    <div class="pod"><h3>전투력</h3><ol><li><b>공뭐·쥬쿠</b> 12,474</li><li><b>아토</b> 12,410</li></ol></div>
+    <div class="pod"><h3>레이드 딜량</h3><ol><li><b>혁명군흑화파링</b> 72,011</li><li><b>악마 키키</b> 68,083</li><li><b>햇님</b> 34,509</li></ol></div>
+    <div class="pod"><h3>결투 최다승</h3><ol><li><b>혁명군흑화파링</b> 13승</li><li><b>이뭉</b> 7승</li></ol></div>
+    <p style="grid-column:1/-1;font-size:13px;margin:0;color:var(--mute)">랭킹은 봇이 마지막으로 발표한 10월 9일 기준. 도쿄맨의 게임 닉네임(친절믱) 기록은 도쿄맨으로 합쳤어요.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.pan{background:rgba(255,255,255,.6);border-radius:18px;padding:clamp(14px,2.4vw,24px)}
+:root[data-theme=dark] .pan{background:rgba(255,255,255,.55)}
+.pan .n{font-family:"Black Han Sans",sans-serif;font-size:clamp(30px,4vw,44px);color:var(--cob);line-height:1;margin:6px 0 2px}
+.pan p{margin:0 0 12px;font-size:14px;color:var(--mute)}
+#wp .row{grid-template-columns:112px minmax(0,1fr) 52px;font-size:14px}
+#ws .row{grid-template-columns:112px minmax(0,1fr) 56px;font-size:14px}
+@media(max-width:760px){.pan .n{font-size:28px}.pan p{margin-bottom:8px}.c-sky .list{gap:5px}.c-sky .bar{height:14px}.c-sky .two{gap:12px}}
+</style>
+<section class="s c-sky" aria-label="단어 맞히기">
+ <div class="in">
+  <h2>단어 맞히기: 연승은 혁명군흑화파링, 판수는 Aㅏ키바</h2>
+  <p class="lede">'오늘의 단어 맞히기' 결과가 303번 인증됐어요. 기록은 각자 마지막으로 공유한 결과 기준이에요.</p>
+  <div class="two">
+   <div class="pan"><h3>최고 연승</h3><div class="n">32연승</div><p>혁명군흑화파링 · 승률 98%</p><div class="list" id="ws"></div></div>
+   <div class="pan"><h3>최다 플레이</h3><div class="n">168판</div><p>Aㅏ키바 · 승률 87%</p><div class="list" id="wp"></div></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.mnum{font-family:"Black Han Sans",sans-serif;font-size:clamp(60px,11vw,130px);line-height:.95}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;margin-top:clamp(12px,2.5vh,22px)}
+.facts b{display:block;font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:clamp(22px,2.8vw,30px);line-height:1.1}
+.facts span{font-size:14px;color:var(--mute)}
+.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.mnote{font-size:13px;color:var(--mute);margin:10px 0 0}
+.it{font-style:normal;font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;font-size:1.45em;line-height:1;color:#1f1410;background:linear-gradient(transparent 58%,#fff 58%);padding:0 3px;margin:0 1px}
+h2 .it{font-size:1.25em}
+@media(max-width:520px){#pw .mnote{display:none}}
+@media(max-width:520px) and (max-height:720px){.c-mgo .facts{display:none}}
+@media(max-width:520px){.c-mgo .mnum{font-size:44px}.c-mgo .lede{margin-bottom:8px}.tabs button{padding:0 13px}}
+.tabs button{border:2px solid #1f1410;background:transparent;border-radius:999px;min-height:44px;padding:0 16px;font-weight:700}
+.tabs button[aria-selected=true]{background:#1f1410;color:#fff}
+#mwho{gap:5px}#mwho .bar{height:clamp(13px,2vh,20px)}
+#mwho .row{grid-template-columns:110px minmax(0,1fr) 48px;font-size:14px}
+.stk .row{grid-template-columns:44px minmax(0,1fr) 78px}
+.sb{display:flex;height:28px;border-radius:6px;overflow:hidden}
+.sb i{display:block;height:100%}
+.sb .a{background:#fff}.sb .b{background:#1f1410}
+.key{display:flex;gap:16px;font-size:14px;margin-bottom:10px}
+.key i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+@media(max-width:520px){#mwho .row{grid-template-columns:92px minmax(0,1fr) 46px}#mwho{gap:3px}#mwho .bar{height:11px}.mnum{font-size:54px}.facts{gap:8px 16px}}
+</style>
+<section class="s c-mgo" aria-label="화제어 그것">
+ <div class="in two">
+  <div>
+   <h2><em class="it">그것</em> 얘기만 876번, 개근상은 혁명군흑화파링</h2>
+   <p class="lede"><em class="it">그것</em>이 나온 메시지 앞뒤 5개(3분 이내)를 한 토크로 묶고, 직접 말 안 했어도 그 대화에 낀 사람을 셌어요.</p>
+   <div class="mnum">876<span style="font-size:.3em;margin-left:8px">토크</span></div>
+   <div class="facts">
+    <div><b>89일</b><span>대화가 있던 101일 중 등장</span></div>
+    <div><b>22일 연속</b><span>9/19~10/10 하루도 안 빠짐</span></div>
+    <div><b>1,351번</b><span><em class="it">그것</em>이 직접 나온 메시지</span></div>
+    <div><b>오후 3시</b><span>가장 많이 나온 시간 (145번)</span></div>
+   </div>
+  </div>
+  <div>
+   <div id="pw"><h3><em class="it">그것</em> 토크 876번 중 참여한 비율</h3><div class="list" id="mwho"></div><p class="mnote">혁명군흑화파링은 2번 중 1번 넘게(488번) 참여. 같은 시간대 딴 얘기도 일부 섞일 수 있어요.</p></div>
+   
+  </div>
+ </div>
+</section>
+
+<style>
+.qz{max-width:760px}
+.qz .q{font-size:clamp(21px,3vw,28px);font-weight:700;margin:6px 0 16px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opts button{background:rgba(255,255,255,.1);color:#fff;border:2px solid rgba(255,255,255,.25);border-radius:14px;min-height:56px;padding:10px 14px;font-weight:700;font-size:17px}
+.opts button.ok{background:var(--yel);color:#1f1410;border-color:var(--yel)}
+.opts button.no{background:var(--cor);color:#1f1410;border-color:var(--cor)}
+.qf{min-height:50px;margin-top:14px;font-size:16px}
+.qn{display:flex;gap:10px;align-items:center;color:var(--mute);flex-wrap:wrap}
+.qn button{background:var(--yel);color:#1f1410;border:0;border-radius:999px;min-height:48px;padding:0 22px;font-weight:900}
+.fin{margin-top:clamp(18px,4vh,36px);padding-top:16px;border-top:1px solid rgba(255,255,255,.15);font-size:13px;color:var(--mute)}
+.fin b{display:block;font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:clamp(26px,4vw,36px);color:var(--yel);margin-bottom:6px}
+</style>
+<section class="s c-char" aria-label="퀴즈와 마무리">
+ <div class="in qz">
+  <h2>도쿄여행방 능력고사</h2>
+  <div class="qn" id="qp"></div>
+  <div class="q" id="qq"></div>
+  <div class="opts" id="qo"></div>
+  <div class="qf" id="qf"></div>
+  <div class="qn"><button id="qnext" type="button">다음 문제</button><span id="qs"></span></div>
+  <div class="fin"><b>2027년에도 ㄷㄷ</b>카카오톡 대화 내보내기(2026.8.19~12.18)로 집계했어요. 닉네임의 나이·성별·여행 일정 표기와 실명·지역·직장·건강 이야기는 뺐고, '그것'은 나온 횟수만 셌고 대화 내용은 넣지 않았어요. 봇(몽키햄·루돌프·오픈채팅봇) 메시지는 대화량에서 제외했어요. <button class="pill" id="again" type="button" style="margin-top:12px;background:#fff;color:#1f1410;min-height:44px">처음부터 다시 보기</button></div>
+ </div>
+</section>
+
+</main>
+
+<nav aria-label="페이지 넘기기">
+ <button id="prev" type="button" aria-label="이전 페이지">←</button>
+ <div class="pg"><span><b id="pn">1</b> / <span id="pt"></span> · <span id="pl">표지</span></span><div class="prog" id="prog"></div></div>
+ <button id="next" type="button" aria-label="다음 페이지">→</button>
+</nav>
+
+<script>
+{
+const D={"mem":[{"n":"공뭐","m":14880,"e":1289,"p":346,"k":2645,"d":1175,"t":275,"mk":323,"ws":29,"pk":15,"h":[346,127,42,33,27,41,183,525,758,916,1048,596,538,614,555,1475,1094,979,1301,938,748,916,542,538],"ph":"야르","pc":"49번"},{"n":"혁명군흑화파링","m":13441,"e":734,"p":284,"k":2004,"d":1805,"t":283,"mk":1264,"ws":32,"pk":15,"h":[148,11,0,0,1,13,62,408,844,1029,844,746,746,755,842,1122,939,993,884,669,673,721,513,478],"ph":"ㄹㅇㅋㅋ","pc":"332번"},{"n":"이뭉","m":10007,"e":1073,"p":150,"k":1318,"d":497,"t":68,"mk":408,"ws":1,"pk":9,"h":[1,0,0,0,0,0,15,245,556,1204,1136,1005,495,604,743,854,709,726,474,272,690,146,104,28],"ph":"ㄱㄱ","pc":"253번"},{"n":"구빱","m":9394,"e":59,"p":110,"k":1330,"d":191,"t":486,"mk":127,"ws":12,"pk":9,"h":[229,37,12,1,0,0,17,177,977,1047,771,276,584,633,648,741,787,380,402,449,394,279,168,385],"ph":"ㅇㅇ","pc":"52번"},{"n":"꾸라기","m":8199,"e":355,"p":224,"k":4535,"d":75,"t":348,"mk":301,"ws":13,"pk":15,"h":[324,37,21,8,2,1,0,0,49,256,238,261,442,489,664,852,719,610,786,792,572,643,228,205],"ph":"캬","pc":"76번"},{"n":"도쿄맨","m":7355,"e":1601,"p":163,"k":429,"d":277,"t":23,"mk":411,"ws":4,"pk":9,"h":[24,4,0,1,0,2,42,283,519,699,683,406,134,421,620,540,483,683,401,364,438,275,236,97],"ph":"티~원","pc":"7번"},{"n":"악마 키키","m":6941,"e":171,"p":51,"k":4918,"d":69,"t":470,"mk":450,"ws":11,"pk":9,"h":[28,1,0,0,0,0,92,168,738,984,557,322,156,606,545,564,451,458,367,358,181,187,95,83],"ph":"ㅁㅊ","pc":"30번"},{"n":"왈우","m":6408,"e":297,"p":381,"k":2176,"d":338,"t":217,"mk":276,"ws":0,"pk":20,"h":[76,8,12,6,0,6,6,67,206,396,333,290,486,184,307,367,467,457,473,493,710,314,300,444],"ph":"ㄷㄷ","pc":"99번"},{"n":"햇님","m":6037,"e":420,"p":338,"k":2608,"d":295,"t":144,"mk":443,"ws":12,"pk":10,"h":[7,0,0,0,0,3,28,248,559,562,604,386,371,545,323,359,377,316,416,228,246,168,140,151],"ph":"ㅋㅋㅋㅋㅋㅋㅋㅋㅋ","pc":"26번"},{"n":"Aㅏ키바","m":6032,"e":672,"p":192,"k":245,"d":243,"t":35,"mk":8,"ws":20,"pk":10,"h":[82,15,6,0,0,6,18,91,388,516,538,365,350,340,217,321,403,433,392,425,446,296,228,156],"ph":"어흐~","pc":"166번"},{"n":"아토","m":3800,"e":26,"p":150,"k":3260,"d":0,"t":43,"mk":197,"ws":0,"pk":16,"h":[70,2,11,6,4,14,30,28,104,230,194,224,96,207,216,614,624,384,158,239,127,70,41,107],"ph":"절레절레","pc":"6번"},{"n":"슈빵이","m":3322,"e":102,"p":74,"k":635,"d":409,"t":122,"mk":265,"ws":0,"pk":15,"h":[2,0,0,0,0,0,4,12,61,453,421,164,72,202,269,642,304,360,67,161,101,18,8,1],"ph":"헉","pc":"50번"},{"n":"쥬쿠","m":3273,"e":131,"p":150,"k":558,"d":312,"t":89,"mk":212,"ws":2,"pk":17,"h":[52,7,6,8,9,16,23,57,201,197,167,129,173,139,164,200,302,330,238,206,268,141,192,48],"ph":"???","pc":"16번"},{"n":"자전거","m":714,"e":3,"p":11,"k":143,"d":99,"t":39,"mk":1,"ws":0,"pk":15,"h":[17,8,2,0,0,0,0,2,38,58,35,40,40,57,34,63,48,30,40,22,59,44,47,30],"ph":"ㄷㄷㄷ","pc":"22번"}],"days":[6323,3133,5701,232,84,0,0,4306,1560,1313,197,1205,1028,0,1360,1059,4012,446,0,0,0,2524,2082,848,426,827,1,0,0,0,0,825,969,1028,1152,1130,548,376,1543,895,1982,299,1145,543,563,352,644,328,1853,937,741,227,464,348,1307,670,583,2106,851,2382,734,0,0,0,2562,1008,674,425,1883,1971,1345,3111,763,571,620,8,0,1358,641,359,94,93,425,614,1263,0,508,190,360,676,226,468,527,190,80,41,0,0,462,353,279,268,165,0,0,369,374,548,142,47,0,0,1229,535,836,258,81,1328,800,1042,536,905],"hour":[1406,257,112,63,43,102,520,2311,5998,8547,7569,5210,4683,5796,6147,8714,7707,7139,6399,5616,5653,4218,2842,2751],"wd":[9994,7585,25844,20411,19287,9144,7538],"month":[["2026-08",25082],["2026-09",25477],["2026-10",29946],["2026-11",10268],["2026-12",9030]]};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f=n=>n.toLocaleString('ko-KR');
+const hr=h=>h===0?'자정':h<12?`오전 ${h}시`:h===12?'정오':`오후 ${h-12}시`;
+const row=(l,v,max,lab,hot)=>`<div class="row"><span class="l">${esc(l)}</span><div class="bar"><i class="${hot?'hot':''}" style="width:${(v/max*100).toFixed(1)}%"></i></div><span class="v">${lab}</span></div>`;
+
+const chat=[["혁명군흑화파링","ㄷㄷ"],["공뭐","야르"],["이뭉","ㄹㅇㅋㅋ"],["Aㅏ키바","어흐~"],["도쿄맨","티~원",1],["꾸라기","ㅋㅋㅋㅋㅋㅋㅋㅋ"],["슈빵이","헉"],["이뭉","몽키햄 탐험 ㄱㄱ"],["악마 키키","ㅁㅊ ㅋㅋㅋㅋㅋ"],["Aㅏ키바","올때 로이스"]];
+$('phone').insertAdjacentHTML('beforeend',chat.map(([n,t,me],i)=>`<div class="msg${me?' me':''}" style="animation-delay:${.25+i*.35}s">${me?'':`<small>${esc(n)}</small>`}<p>${esc(t)}</p></div>`).join(''));
+
+const mmax=Math.max(...D.month.map(m=>m[1]));
+$('months').innerHTML=D.month.map(([m,v])=>row(+m.slice(5)+'월',v,mmax,f(v),v===mmax)).join('');
+const hmax=Math.max(...D.hour);
+const scrub=(el,fn)=>{let on=false;el.addEventListener('pointerdown',e=>{on=true;fn(e);try{el.setPointerCapture(e.pointerId)}catch(_){}});el.addEventListener('pointermove',e=>{if(on||e.pointerType==='mouse')fn(e)});const off=()=>{on=false};el.addEventListener('pointerup',off);el.addEventListener('pointercancel',off)};
+const swipe=(el,l,r,skip)=>{let sx=0,sy=0,go=false;el.addEventListener('pointerdown',e=>{go=!(skip&&e.target.closest(skip));sx=e.clientX;sy=e.clientY});el.addEventListener('pointerup',e=>{const dx=e.clientX-sx,dy=e.clientY-sy;if(go&&Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.4){el.dataset.sw=Date.now();(dx<0?r:l)()}})};
+const swiped=el=>Date.now()-(+el.dataset.sw||0)<400;
+const colPick=(el,n,e)=>{const r=el.getBoundingClientRect();return Math.max(0,Math.min(n-1,Math.floor((e.clientX-r.left)/r.width*n)))};
+const pickBar=(el,arr,i,out,pre)=>{[...el.children].forEach((c,k)=>c.classList.toggle('sel',k===i));out.innerHTML=`${pre||''}<b>${hr(i)}</b> · ${f(arr[i])}개`};
+$('hours').innerHTML=D.hour.map((v,h)=>`<div class="${v===hmax?'hot':''}" style="height:${v/hmax*100}%" title="${hr(h)} ${f(v)}개"></div>`).join('');
+
+scrub($('hours'),e=>pickBar($('hours'),D.hour,colPick($('hours'),24,e),$('hrd')));
+const wk='일월화수목금토',dmax=Math.max(...D.days),pad=(new Date(2026,7,19).getDay()+6)%7;
+const col=v=>{if(!v)return'';const r=Math.pow(v/dmax,.5);return r>.8?'background:var(--cor)':`background:color-mix(in srgb,var(--cob) ${Math.round(15+r*85/.8)}%,var(--paper))`};
+const notes={0:'방 개설일',2:'두 번째로 뜨거웠던 날',7:'세 번째로 뜨거웠던 날',26:'기록이 있는 날 중 가장 조용했던 날'};
+$('cal').innerHTML='<span></span>'.repeat(pad)+D.days.map((v,i)=>{const d=new Date(2026,7,19+i);return `<button type="button" data-i="${i}" style="${col(v)}" aria-label="${d.getMonth()+1}월 ${d.getDate()}일 ${v}개" aria-pressed="false"></button>`}).join('');
+const showDay=i=>{const d=new Date(2026,7,19+i),v=D.days[i];
+ $('cal').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));
+ $('calnote').innerHTML=`<b>${d.getMonth()+1}월 ${d.getDate()}일(${wk[d.getDay()]})</b> · ${v?f(v)+'개':'기록 없음'}${notes[i]?' — '+notes[i]:''}`};
+$('cal').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showDay(+b.dataset.i)});
+scrub($('cal'),e=>{const b=document.elementFromPoint(e.clientX,e.clientY)?.closest('#cal button');if(b)showDay(+b.dataset.i)});
+showDay(0);
+
+const tot=99803,rmax=D.mem[0].m;
+$('rk').innerHTML=D.mem.map((m,i)=>`<div class="row"><span>${i+1}</span><span class="l">${esc(m.n)}</span><div class="bar"><i class="${i===0?'hot':''}" style="width:${m.m/rmax*100}%"></i></div><span class="v">${f(m.m)}</span></div>`).join('');
+
+const WC=[["ㄷㄷ",5522],["ㅋㅋ",3866],["근데",1068],["진짜",931],["ㅠㅠ",872],["ㄹㅇ",739],["아니",728],["그냥",727],["그것",724],["ㄹㅇㅋㅋ",699],["ㄱㄱ",597],["사람",478],["지금",447],["오늘",442],["ㅇㅇ",422],["나도",421],["ㄴㄴ",377],["그럼",360],["이거",349],["너무",345],["키바",344],["ㅡㅡ",313],["이제",310],["어흐",308],["그래서",305],["이뭉",286],["다들",269],["그래",254],["아직",249],["우리",245],["네네",240],["언니",222],["맨날",190],["왈우",187],["다시",177],["바로",175],["일단",168],["슈빵",167],["같이",164],["요즘",158],["개웃기",156],["어제",154],["친구",153],["원래",147],["사실",147],["누가",147],["쥬쿠",134],["내일",132],["일본",131],["공타",130],["와루",120],["ㄹㅈㄷ",116],["키키",116],["제발",116],["만원",111],["햇님",110],["맞아",104],["몽키햄",104],["갑자기",103],["역시",99],["ㅁㅊ",99],["얘기",98],["꾸라기",97],["아하",97],["도쿄",96],["절대",94],["ㄱㅊ",93],["노노",93],["ㅇㅎ",90],["어차피",89],["구빱",88],["ㅇㅈ",87],["ㅎㅎ",83],["파리햄",83],["부럽",82],["커피",78],["안돼",78],["카톡",76],["인스타",74],["오챌",74],["저녁",73],["야르",72],["ㅇㅈㄹ",71],["연차",70],["ㅇㅋ",67],["마라탕",65],["퇴근",65],["무조건",64],["선물",62],["아오",62],["내년",62],["여행",58],["점심",58],["치이카와",58],["솔직히",57],["아침",57],["레전드",55],["방장",54],["가는중",54],["스키장",52],["부자",51],["진심",51],["RP",50],["금요일",49],["보드",48],["로이스",48],["테슬라",46],["흑흑",45],["감사합니다",45],["주식",43],["출근",43],["최고",42],["날씨",42],["치킨",40],["에바",40],["주말",38],["선착순",37],["두쫀쿠",36],["AI",35],["개욱기",34]];
+const CP=['#fee500','#ff5a3c','#8fb0ff','#5fd3a0','#ffa21f','#ffffff','#ff8fb1','#c3a6ff'];
+const cloud=$('cloud');let lastS=0;
+const lay=()=>{const S=cloud.clientWidth;if(!S||S===lastS)return;lastS=S;
+ const ctx=document.createElement('canvas').getContext('2d'),mx=WC[0][1],pad=Math.max(1,S*.004);
+ for(let sc=1;sc>.4;sc*=.9){const P=[],out=[];let ok=true;
+  for(let i=0;i<WC.length;i++){const [w,v]=WC[i],fs=S*.022+(S*.2*sc-S*.022)*Math.pow(v/mx,.55),rot=i>2&&(i*7%10)<3;
+   ctx.font=`${fs}px "Black Han Sans","Noto Sans KR",sans-serif`;let bw=ctx.measureText(w).width+pad*2,bh=fs*.92+pad*2;if(rot)[bw,bh]=[bh,bw];
+   let hit=null;
+   for(let k=0;k<5000;k++){const a=k*.11,r=S*.0016*a,c=Math.cos(a),s=Math.sin(a),n=Math.max(Math.abs(c),Math.abs(s));
+    const x=S/2+r*c/n*1.04-bw/2,y=S/2+r*s/n-bh/2;
+    if(r>S*.75)break;if(x<2||y<2||x+bw>S-2||y+bh>S-2)continue;
+    if(!P.some(q=>x<q[0]+q[2]&&x+bw>q[0]&&y<q[1]+q[3]&&y+bh>q[1])){hit=[x,y,bw,bh];break}}
+   if(!hit){if(i<40){ok=false;break}continue}
+   P.push(hit);out.push(`<span class="${rot?'r':''}" data-i="${i}" style="left:${(hit[0]+hit[2]/2).toFixed(1)}px;top:${(hit[1]+hit[3]/2).toFixed(1)}px;font-size:${fs.toFixed(1)}px;color:${CP[i%CP.length]}">${esc(w)}</span>`)}
+  if(ok){cloud.innerHTML=out.join('');return}}};
+const roC=new ResizeObserver(lay);roC.observe(cloud);
+document.fonts?.ready.then(()=>{lastS=0;lay()});
+cloud.addEventListener('click',e=>{const s=e.target.closest('span');if(!s)return;const [w,v]=WC[+s.dataset.i],on=s.classList.contains('on');
+ cloud.querySelectorAll('span.on').forEach(x=>x.classList.remove('on'));
+ if(on){cloud.classList.remove('pick');return}
+ s.classList.add('on');cloud.classList.add('pick');$('cr').innerHTML=`<b>${esc(w)}</b>${f(v)}번 · ${WC.findIndex(x=>x[0]===w)+1}위`});
+
+const A=[["올해의 수다왕","공뭐","메시지 14,880개, 방 전체의 15%"],["ㄷㄷ 대마왕","혁명군흑화파링","ㄷㄷ 1,805번. 방 전체 ㄷㄷ의 31%"],["ㅋ 장인","악마 키키","ㅋ 4,918개로 최다. 밀도는 아토, 9연타는 햇님"],
+["이모티콘 장인","도쿄맨","이모티콘 1,601개. 메시지 5개 중 1개꼴"],["방구석 사진작가","왈우","사진 381장"],["눈물 버튼","구빱","ㅠ·ㅜ 486개"],
+["ㄱㄱ 행동대장","이뭉","ㄱㄱ 253번"],["어흐~ 원조","Aㅏ키바","어흐 166번"],["헉 리액션 담당","슈빵이","헉 50번, ㅡㅡ 78번"],
+["새벽 부엉이","꾸라기","새벽 0~5시 대화 비율 1위 (338개)"],["몽키 최강자","쥬쿠","전투력 12,474로 공뭐와 공동 1위"],["레어 캐릭터","자전거","메시지 714개, 나타날 때마다 ㄷㄷㄷ"]];
+const rm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FX=(()=>{const cv=$('cfx'),cx=cv.getContext('2d'),CC=['#fee500','#2b50e0','#1f1410','#ffffff','#1d6b48','#ff8fb1'];let P=[],raf=0,W=0,H=0;
+ const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);if(r.width!==W||r.height!==H){W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)}};
+ const tick=()=>{cx.clearRect(0,0,W,H);P=P.filter(p=>p.l>0&&p.y<H+40);
+  for(const p of P){p.vy+=p.g;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;p.l--;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.globalAlpha=Math.min(1,p.l/25);cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.a*1.7))+1);cx.restore()}
+  raf=P.length?requestAnimationFrame(tick):0};
+ const add=o=>{P.push(Object.assign({a:Math.random()*6,va:(Math.random()-.5)*.35,w:6+Math.random()*6,h:8+Math.random()*9,c:CC[Math.random()*CC.length|0],l:110+Math.random()*60,g:.22},o))};
+ const run=()=>{if(!raf)raf=requestAnimationFrame(tick)};
+ return{burst(el,n=40){if(rm())return;size();const r=el.getBoundingClientRect(),o=cv.getBoundingClientRect(),x=r.left-o.left+r.width/2,y=r.top-o.top+r.height*.6;
+   for(let k=0;k<n;k++){const a=-Math.PI/2+(Math.random()-.5)*2.4,s=5+Math.random()*9;add({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s})}run()},
+  rain(n=140){if(rm())return;size();for(let k=0;k<n;k++)add({x:Math.random()*W,y:-20-Math.random()*H*.6,vx:(Math.random()-.5)*2,vy:2+Math.random()*3,g:.05,l:260});run()},
+  flash(){if(rm())return;const f=$('flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}}})();
+const RN=['수다 부문','표현 부문','말버릇 부문','특별 부문'];
+const cer=(()=>{let r=0,ph=0,tm=0,on=false,done=false;const tr=$('trio'),sec=$('awsec'),NR=RN.length;
+ $('tick').innerHTML='<i></i>'.repeat(NR);const T=[...$('tick').children];
+ const draw=()=>{T.forEach((x,k)=>x.className=k<r||(k===r&&ph)?'on':'');
+  $('rnd').textContent=`${r+1}라운드 · ${RN[r]}`;tr.classList.toggle('drum',!ph);
+  tr.innerHTML=A.slice(r*3,r*3+3).map(([t,w,d],k)=>`<div class="aw" style="animation-delay:${ph?k*.35:k*.08}s"><span class="t">${esc(t)}</span>${ph?`<span class="w" style="animation-delay:${k*.35}s,${k*.35+.45}s">${esc(w)}</span><span class="d" style="animation-delay:${k*.35+.3}s">${esc(d)}</span>`:'<span class="drum"><i>두</i><i>구</i><i>두</i><i>구</i></span>'}</div>`).join('');
+  if(ph){FX.flash();[...tr.children].forEach((c,k)=>setTimeout(()=>{c.classList.add('won');FX.burst(c,36)},k*350+120));if(r===NR-1)setTimeout(()=>FX.rain(160),1100);try{navigator.vibrate?.([20,40,20])}catch(_){}}};
+ const fin=()=>{clearTimeout(tm);done=true;on=false;sec.classList.remove('live');$('cer').hidden=true;$('resw').hidden=false;$('res').innerHTML=A.map(([t,w],k)=>`<div style="animation-delay:${k*40}ms"><span>${esc(t)}</span><b>${esc(w)}</b></div>`).join('');FX.rain(120)};
+ const next=()=>{clearTimeout(tm);if(on)tm=setTimeout(step,ph?3000:1300)};
+ const step=()=>{if(ph){if(r>=NR-1)return fin();r++;ph=0}else ph=1;draw();next()};
+ const play=()=>{if(done||on)return;on=true;sec.classList.add('live');draw();next()};
+ const pause=()=>{on=false;clearTimeout(tm);sec.classList.remove('live')};
+ tr.addEventListener('click',()=>{on=true;sec.classList.add('live');clearTimeout(tm);step()});
+ $('aws').addEventListener('click',fin);
+ $('awa').addEventListener('click',()=>{r=0;ph=0;done=false;$('resw').hidden=true;$('cer').hidden=false;play()});
+ draw();return{play,pause}})();
+
+$('chips').innerHTML=D.mem.map((m,i)=>`<button type="button" data-i="${i}" aria-pressed="false">${esc(m.n)}</button>`).join('');
+const showMem=i=>{mi=i;const m=D.mem[i],hm=Math.max(...m.h);
+ $('chips').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));
+ const aw=A.filter(a=>a[1]===m.n).map(a=>a[0]).join(' · ');
+ $('mc').innerHTML=`<div><div class="big nm">${esc(m.n)}</div><div class="rl">대화량 ${i+1}위 · 방 전체의 ${(m.m/tot*100).toFixed(1)}%${aw?' · '+esc(aw):''}</div><div class="ph">${esc(m.ph)}</div><div style="font-size:14px;color:var(--mute)">올해의 한마디 · ${esc(m.pc)}</div><div class="mh">${m.h.map(v=>`<i class="${v===hm?'hot':''}" style="height:${hm?v/hm*100:0}%"></i>`).join('')}</div><div class="hl"><span>0시</span><span>12시</span><span>23시</span></div><div class="rd" id="mrd">가장 활발한 시간 <b>${hr(m.pk)}</b> · 막대를 훑어 보세요</div></div>
+ <div class="st">${[["메시지",m.m],["이모티콘",m.e],["사진",m.p],["ㅋ",m.k],["ㄷㄷ",m.d],["ㅠ·ㅜ",m.t],["몽키햄 명령",m.mk],["단어 최고 연승",m.ws]].map(([l,v])=>`<div><b>${f(v)}</b><span>${l}</span></div>`).join('')}</div>`;
+ const mh=$('mc').querySelector('.mh');scrub(mh,e=>pickBar(mh,m.h,colPick(mh,24,e),$('mrd')));
+ const cb=$('chips').children[i],cs=$('chips');if(cs.scrollWidth>cs.clientWidth)cs.scrollTo({left:cb.offsetLeft-cs.offsetLeft-cs.clientWidth/2+cb.offsetWidth/2,behavior:'smooth'})};
+let mi=0;
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showMem(+b.dataset.i)});
+const mstep=d=>showMem((mi+d+D.mem.length)%D.mem.length);
+$('mp').addEventListener('click',()=>mstep(-1));$('mn').addEventListener('click',()=>mstep(1));
+swipe($('mc'),()=>mstep(-1),()=>mstep(1),'.mh');
+showMem(0);
+
+const C=[["약탈",855],["홀짝",785],["탐험",691],["먹이주기",390],["결투",216],["치치낚시",197]];
+$('cmds').innerHTML=C.map(([l,v],i)=>row(l,v,855,f(v),i===0)).join('');
+const WP=[["Aㅏ키바",168],["공뭐",156],["악마 키키",110],["구빱",110],["혁명군흑화파링",108],["꾸라기",98]];
+$('wp').innerHTML=WP.map(([l,v],i)=>row(l,v,168,v+'판',i===0)).join('');
+const ws=D.mem.filter(m=>m.ws>=4).sort((a,b)=>b.ws-a.ws).slice(0,6);
+$('ws').innerHTML=ws.map((m,i)=>row(m.n,m.ws,ws[0].ws,m.ws+'연승',i===0)).join('');
+
+const PT=[["혁명군흑화파링",488],["공뭐",361],["도쿄맨",342],["이뭉",321],["구빱",317],["햇님",263],["꾸라기",244],["악마 키키",208],["Aㅏ키바",178],["왈우",142],["아토",138],["슈빵이",110],["쥬쿠",92],["자전거",27]];
+$('mwho').innerHTML=PT.map(([l,v],i)=>row(l,v,PT[0][1],Math.round(v/876*100)+'%',i===0)).join('');
+
+
+const Q=[["1년 동안 ㄷㄷ를 단 한 번도 안 친 사람은?",["자전거","아토","쥬쿠","구빱"],1,"아토. ㄷㄷ이 5,522번 나온 방에서 0번. 대신 ㅋ은 3,260개 쳤어요."],
+["9월 14일, 이 방에 올라온 메시지는 하루 동안 몇 개?",["1개","38개","212개","1,004개"],0,"딱 1개. 그 뒤 나흘은 기록조차 없어요."],
+["게임 봇 몽키햄이 사람이었다면 대화량 몇 위?",["3위","8위","12위","꼴찌"],1,"8위. 메시지 6,463개로 왈우(6,408개)를 제쳤어요."],
+["자전거가 1년 동안 보낸 이모티콘은 몇 개?",["3개","33개","303개","1,003개"],0,"3개. 도쿄맨은 1,601개."],
+["'ㅋㅋㅋㅋㅋㅋㅋㅋㅋ'(정확히 9개)만 따로 26번 보낸 사람은?",["악마 키키","꾸라기","햇님","아토"],2,"햇님. ㅋ 개수까지 일정한 장인정신."],
+["몽키햄 RP 1위 도쿄맨은 2위 이뭉의 몇 배 부자?",["2배","5배","16배","100배"],2,"16배. 1,663억 RP vs 101억 RP."],
+["새벽 4시에 방 전체가 1년 동안 보낸 메시지는?",["0개","43개","431개","1,204개"],1,"43개. 오후 3시 한 시간대(8,714개)의 200분의 1."],
+["개설 첫날 8월 19일, 하루에 쌓인 메시지는?",["632개","2,104개","6,323개","12,480개"],2,"6,323개. 올해 최고 기록이 첫날에 나왔어요."],
+["'그것' 토크 876번 중 절반 넘게 참여한 개근상은?",["도쿄맨","공뭐","혁명군흑화파링","이뭉"],2,"혁명군흑화파링, 488번(56%). 2위 공뭐 41%."]];
+let qi=0,score=0,done=false;
+const showQ=()=>{const [q,o]=Q[qi];done=false;$('qp').textContent=`${qi+1} / ${Q.length}`;$('qq').textContent=q;$('qf').textContent='';
+ $('qo').innerHTML=o.map((t,i)=>`<button type="button" data-i="${i}">${esc(t)}</button>`).join('');$('qs').textContent=`맞힌 개수 ${score}`;$('qnext').hidden=true};
+$('qo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||done)return;done=true;const [,,a,ex]=Q[qi],k=+b.dataset.i;
+ if(k===a)score++;$('qo').querySelectorAll('button').forEach((x,i)=>x.className=i===a?'ok':i===k?'no':'');
+ $('qf').textContent=(k===a?'정답! ':'땡! ')+ex;$('qs').textContent=`맞힌 개수 ${score}`;$('qnext').hidden=false;
+ $('qnext').textContent=qi<Q.length-1?'다음 문제':`${score}/${Q.length} · ${score>=9?'이 방의 산증인':score>=7?'찐 고인물':score>=4?'눈팅 고수':'방 구경꾼'}. 다시 풀기`});
+$('qnext').addEventListener('click',()=>{if(qi<Q.length-1)qi++;else{qi=0;score=0}showQ()});
+showQ();
+
+const deck=$("deck"),S=[...deck.querySelectorAll(".s")],n=S.length;
+$('pt').textContent=n;$('prog').innerHTML=S.map((s,k)=>`<button type="button" aria-label="${k+1}페이지 ${esc(s.getAttribute('aria-label'))}"><i></i></button>`).join('');
+const P=[...$('prog').children];
+let cur=-1;
+const go=i=>{i=Math.max(0,Math.min(n-1,i));deck.scrollTo({left:i*deck.clientWidth})};
+const upd=()=>{const i=Math.round(deck.scrollLeft/deck.clientWidth);if(i===cur)return;cur=i;S[i].getAttribute('aria-label')==='어워즈'?cer.play():cer.pause();
+ $('pn').textContent=i+1;$('pl').textContent=S[i].getAttribute('aria-label');P.forEach((p,k)=>p.className=k<=i?'on':'');
+ $('prev').disabled=i===0;$('next').disabled=i===n-1;try{history.replaceState(null,'',i?'#p'+(i+1):location.pathname+location.search)}catch(e){}};
+deck.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});
+$('prog').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(P.indexOf(b))});
+{let sx=0,sy=0,st=0,ok=false;
+deck.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;st=Date.now();ok=e.pointerType!=='mouse'&&!e.target.closest('button,a,input,.cal,.hours,.mh,.chips,.trio,.res,.mc,.dd,.tabs,.opts,#cloud')},{passive:true});
+deck.addEventListener('pointerup',e=>{if(!ok||Math.abs(e.clientX-sx)>12||Math.abs(e.clientY-sy)>12||Date.now()-st>400||String(getSelection()))return;const w=innerWidth;if(e.clientX>w*.7)go(cur+1);else if(e.clientX<w*.3)go(cur-1)});}
+$('prev').addEventListener('click',()=>go(cur-1));
+$('next').addEventListener('click',()=>go(cur+1));
+$('again').addEventListener('click',()=>go(0));
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(cur+1)}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}});
+const ro=new ResizeObserver(()=>{if(cur<0)return;deck.style.scrollBehavior='auto';deck.scrollLeft=cur*deck.clientWidth;deck.style.scrollBehavior=''});ro.observe(deck);
+const h=+(location.hash.match(/^#p(\d+)$/)||[])[1];
+if(h>1&&h<=n){deck.style.scrollBehavior='auto';deck.scrollLeft=(h-1)*deck.clientWidth;deck.style.scrollBehavior=''}
+upd();
+
+/* fit each slide to the screen without scrolling */
+const fitOne=s=>{const inn=s.querySelector('.in');if(!inn)return;inn.style.zoom='';
+ const over=s.scrollHeight-s.clientHeight;if(over<=1)return;
+ const cs=getComputedStyle(s),avail=s.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom),h=inn.offsetHeight;
+ let z=Math.max(.62,Math.min(1,avail/h));inn.style.zoom=z;
+ for(let k=0;k<6&&s.scrollHeight-s.clientHeight>1&&z>.62;k++){z=Math.max(.62,z-.03);inn.style.zoom=z}};
+const fitAll=()=>S.forEach(fitOne);
+let fq=new Set(),fr=0;const queue=s=>{fq.add(s);if(!fr)fr=requestAnimationFrame(()=>{fr=0;const q=[...fq];fq.clear();q.forEach(fitOne)})};
+if(CSS.supports('zoom','1')){
+ const mo=new MutationObserver(ms=>{for(const m of ms){const s=m.target.closest?.('.s');if(s)queue(s)}});
+ mo.observe(deck,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['hidden']});
+ const rf=new ResizeObserver(()=>S.forEach(queue));rf.observe(deck);
+ document.fonts?.ready.then(fitAll);fitAll();
+}
+}
+</script>
+</body>
+</html>
